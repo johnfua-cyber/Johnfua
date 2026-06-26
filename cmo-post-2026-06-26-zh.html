@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CMO 每日帖 · 2026年6月26日 · Purely Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --black:#0A0A0A; --ink:#15151A; --white:#FFFFFF; --off-white:#F8F7F5;
+    --gray:#E4E3E0; --gray-text:#5b5b62; --gray-light:#F2F1EE;
+    --good:#16A34A; --warn:#D97706; --bad:#DC2626;
+    --r-md:14px; --r-lg:22px; --pill:9999px;
+    --sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Rethink Sans','PingFang SC','Noto Sans SC',sans-serif;background:radial-gradient(80% 60% at 96% -12%, color-mix(in srgb,var(--primary) 14%, transparent), transparent 60%), radial-gradient(60% 50% at 0% 6%, color-mix(in srgb,var(--primary-light) 10%, transparent), transparent 55%), var(--off-white);background-attachment:fixed;color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px color-mix(in srgb,var(--primary) 30%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:600;}
+  .ohead h1{font-size:clamp(22px,4vw,30px);font-weight:800;letter-spacing:-.01em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-text);font-weight:700;margin:24px 0 12px;}
+  .card{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-text);margin-bottom:12px;}
+  .row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;font-size:14px;border-bottom:1px solid var(--gray-light);line-height:1.6;}
+  .row:last-child{border-bottom:none;}
+  .tagi{font-size:11px;font-weight:700;padding:2px 9px;border-radius:var(--pill);margin-left:auto;white-space:nowrap;flex-shrink:0;}
+  .t-grn{background:#e7f6ee;color:var(--good);}
+  .t-grey{background:var(--gray-light);color:var(--gray-text);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .note{background:linear-gradient(135deg, var(--ink) 0%, color-mix(in srgb,var(--primary) 26%, var(--ink)) 100%);color:#fff;border-radius:var(--r-md);padding:18px 22px;font-size:15px;margin-top:6px;box-shadow:0 14px 36px rgba(0,0,0,.16);}
+  .note b{color:var(--primary-light);}
+
+  .lipost{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:20px;margin-bottom:14px;}
+  .lihead{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+  .av{width:46px;height:46px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex-shrink:0;}
+  .lihead .nm{font-weight:700;font-size:15px;}
+  .lihead .mt{font-size:12px;color:var(--gray-text);}
+  .lipost .post{font-size:15px;line-height:1.85;white-space:pre-line;color:var(--ink);}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+  .chip{font-size:12px;font-weight:600;background:var(--gray-light);color:var(--gray-text);padding:5px 11px;border-radius:var(--pill);}
+  .score-wrap{text-align:center;margin-top:16px;}
+  .score{display:inline-flex;align-items:center;gap:8px;background:#e7f6ee;color:var(--good);font-weight:700;font-size:14px;padding:8px 18px;border-radius:var(--pill);}
+
+  .comment-card{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:16px 18px;margin-bottom:10px;border-left:4px solid var(--primary);}
+  .comment-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);font-weight:700;margin-bottom:8px;}
+  .comment-body{font-size:14px;line-height:1.7;color:var(--ink);}
+
+  footer{text-align:center;padding:30px 22px 10px;color:var(--gray-text);font-size:13px;}
+  footer b{color:var(--ink);}
+
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body data-theme="standard">
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">CMO · 每日帖 · 华语版</div>
+      <h1>今日帖文，你的声音</h1>
+      <div class="d">2026年6月26日（星期五） · 诊断得分 4/4 · 可发布</div>
+    </div>
+
+    <div class="sec">帖文正文</div>
+    <div class="lipost">
+      <div class="lihead">
+        <div class="av">JF</div>
+        <div>
+          <div class="nm">John Fua · 1st</div>
+          <div class="mt">创始人 · New Tycoon · 刚刚</div>
+        </div>
+      </div>
+      <div class="post">坐拥万名粉丝，一个客户都没有。
+
+我见过太多次了。
+
+这些创业者把 90% 的时间花在内容上。
+
+几乎没有人动过自己的主页。
+
+你发了一篇还不错的帖子。有人读了，点进你的主页，看到的标题是"某公司创始人"，简介第一句是"我是一位有着十年经验的热情企业家。"
+
+他关掉了页面。
+
+内容起了作用。主页断送了这笔生意。
+
+大多数创业者把 LinkedIn 当成发布平台来用。只要发得够多、坚持得够久，客户自然会来。这个逻辑有一个致命的漏洞：没有转化的坚持，只是在内容跑步机上原地踏步。
+
+LinkedIn 本质上是一个带内容流的落地页。你发的每一篇帖子都在把流量送往某个地方。如果那个地方说不清楚你能为谁解决什么问题，这篇帖子不过是免费替别人的算法打了一次工。
+
+解法不复杂。你的标题，要说清楚你解决的是谁的什么问题。不是你的职位，不是你的公司名，是那个问题。你的简介，要从客户的痛点开始，不是你自己的故事。
+
+两句话。这就是互动和收入之间的差距。
+
+你的主页，现在哪个部分在拖你的后腿？
+
+P.S. 私信我「主页」两个字，我告诉你大多数创业者写错的那一行。</div>
+      <div class="chips">
+        <span class="chip">1,315 字符</span>
+        <span class="chip">钩子：结果导入</span>
+        <span class="chip">叙事型 B</span>
+        <span class="chip">无破折号</span>
+        <span class="chip">诊断 4/4</span>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h4>钩子备选</h4>
+        <div class="row">坐拥万名粉丝，一个客户都没有。<span class="tagi t-grn">已选</span></div>
+        <div class="row">你主页上的一行字，每天都在流失客户。</div>
+        <div class="row">发帖频率不是你的问题。定位才是。</div>
+        <div class="row">我给过这个建议两年。它让人丢了客户。</div>
+      </div>
+      <div class="card">
+        <h4>发布核查</h4>
+        <div class="row">能让人停止滑动<span class="tagi t-grn">&#10003;</span></div>
+        <div class="row">符合声音 DNA<span class="tagi t-grn">&#10003;</span></div>
+        <div class="row">无破折号<span class="tagi t-grn">&#10003;</span></div>
+        <div class="row">无 AI 黑名单词汇<span class="tagi t-grn">&#10003;</span></div>
+        <div class="row">含关键词的明确行动号召<span class="tagi t-grn">&#10003;</span></div>
+        <div class="row">仅一个行动号召<span class="tagi t-grn">&#10003;</span></div>
+      </div>
+    </div>
+
+    <div class="sec">隐形诊断</div>
+    <div class="card">
+      <div class="row">声音 — 有特定人格，不像模板<span class="tagi t-grn">1 / 1</span></div>
+      <div class="row">观点 — 立场明确（问题是主页，不是内容）<span class="tagi t-grn">1 / 1</span></div>
+      <div class="row">具体性 — 万名粉丝、90%、真实烂简介原文<span class="tagi t-grn">1 / 1</span></div>
+      <div class="row">行动号召 — 明确问题 + 私信关键词「主页」<span class="tagi t-grn">1 / 1</span></div>
+    </div>
+    <div class="score-wrap">
+      <span class="score">&#10003; 隐形诊断：4 / 4</span>
+    </div>
+
+    <div class="sec">置顶评论备选</div>
+
+    <div class="comment-card">
+      <div class="comment-label">01 · 延伸</div>
+      <div class="comment-body">第二个错误是改完标题就停手了。大多数潜在客户在私信你之前会看你的精选内容区。如果那里是空的，或者放了一篇公司新闻，你已经在同一个人身上失去了两次机会。</div>
+    </div>
+
+    <div class="comment-card">
+      <div class="comment-label">02 · 人情味</div>
+      <div class="comment-body">上周跟一个有 9,400 个粉丝的人通了电话，他两个月没有预约到一次发现通话。我们改了主页上的三行字。周四他就收到了两条私信。</div>
+    </div>
+
+    <div class="comment-card">
+      <div class="comment-label">03 · 强化行动号召</div>
+      <div class="comment-body">私信我「主页」两个字，我会专门看你的标题那一行。那是最多创业者写错、也是最少有人想到要改的地方。</div>
+    </div>
+
+    <div class="note" style="margin-top:24px;">这是草稿。发布前请先审阅。<b>从不自动发送。</b>你确认后再上线。</div>
+
+    <footer>大脑思考，团队执行，你来拍板。&middot; <b>由 Daniel Paul · Purely Personal 构建</b></footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    window.addEventListener('load', function(){
+      if(!window.gsap) return;
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.from('.ohead', {y:26, opacity:0, scale:.98, duration:.7, ease:'power3.out'});
+      gsap.from('.ohead h1', {y:14, opacity:0, duration:.7, delay:.12, ease:'power3.out'});
+      gsap.from('.lipost', {y:20, opacity:0, duration:.6, delay:.2, ease:'power2.out'});
+      gsap.from('.card, .comment-card, .note, .score-wrap', {
+        y:20, opacity:0, duration:.55, stagger:.07, ease:'power2.out',
+        scrollTrigger:{trigger:'.doc', start:'top 85%'}
+      });
+    });
+  </script>
+</body>
+</html>

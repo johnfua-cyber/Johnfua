@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRO Weekly Prospects · Purely Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --black:#0A0A0A; --ink:#15151A; --white:#FFFFFF; --off-white:#F8F7F5;
+    --gray:#E4E3E0; --gray-text:#5b5b62; --gray-light:#F2F1EE;
+    --good:#16A34A; --warn:#D97706; --bad:#DC2626;
+    --r-md:14px; --r-lg:22px; --pill:9999px;
+    --sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Rethink Sans',sans-serif;background:radial-gradient(80% 60% at 96% -12%, color-mix(in srgb,var(--primary) 14%, transparent), transparent 60%), radial-gradient(60% 50% at 0% 6%, color-mix(in srgb,var(--primary-light) 10%, transparent), transparent 55%), var(--off-white);background-attachment:fixed;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px color-mix(in srgb,var(--primary) 30%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:600;}
+  .ohead h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-text);font-weight:700;margin:24px 0 12px;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .stat{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--gray-text);}
+  .stat .n{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .tagi{font-size:11px;font-weight:700;padding:2px 9px;border-radius:var(--pill);white-space:nowrap;}
+  .t-grn{background:#e7f6ee;color:var(--good);}
+  .t-amb{background:#fdf1de;color:var(--warn);}
+  .pcard{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;}
+  .pcard .ph{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;}
+  .pcard .ph-info{flex:1;}
+  .pcard .nm{font-weight:700;font-size:15px;}
+  .pcard .rl{font-size:12px;color:var(--gray-text);margin-top:1px;}
+  .brief-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+  .bchip{font-size:11px;font-weight:600;padding:3px 9px;border-radius:var(--pill);background:var(--gray-light);color:var(--gray-text);}
+  .bchip.fit{background:#e7f6ee;color:var(--good);}
+  .bchip.hot{background:#fdecec;color:var(--bad);}
+  .bchip.warm{background:#fdf1de;color:var(--warn);}
+  .signal{font-size:13px;color:var(--gray-text);margin-bottom:10px;}
+  .hook{font-size:13px;color:var(--primary);font-style:italic;margin-bottom:12px;padding:8px 12px;border-left:3px solid var(--primary);background:color-mix(in srgb,var(--primary) 5%,#fff);border-radius:0 8px 8px 0;}
+  .seq-label{font-size:11px;font-weight:700;color:var(--gray-text);text-transform:uppercase;letter-spacing:.08em;margin:12px 0 6px;}
+  .msg-block{margin-bottom:7px;padding:10px 12px;background:var(--gray-light);border-radius:8px;border-left:3px solid var(--gray);}
+  .msg-block.m1{border-left-color:var(--primary);background:color-mix(in srgb,var(--primary) 4%,#fff);}
+  .msg-num{font-size:10px;font-weight:700;color:var(--gray-text);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;}
+  .msg-text{font-size:13px;line-height:1.65;color:var(--ink);white-space:pre-line;}
+  .note{background:linear-gradient(135deg, var(--ink) 0%, color-mix(in srgb,var(--primary) 26%, var(--ink)) 100%);color:#fff;border-radius:var(--r-md);padding:18px 22px;font-size:15px;margin-top:6px;box-shadow:0 14px 36px rgba(0,0,0,.16);}
+  .note b{color:var(--primary-light);}
+  footer{text-align:center;padding:30px 22px 10px;color:var(--gray-text);font-size:13px;}
+  footer b{color:var(--ink);}
+  @media(max-width:640px){.grid3{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="ohead">
+    <div class="k">CRO · Weekly prospect pack</div>
+    <h1>10 matched. 1 hot.</h1>
+    <div class="d">Sourced from your ICP · DMs drafted, nothing sent · 26 June 2026</div>
+  </div>
+
+  <div class="grid3">
+    <div class="stat"><div class="l">Prospects</div><div class="n"><span class="count" data-to="10">0</span></div></div>
+    <div class="stat"><div class="l">Hot</div><div class="n"><span class="count" data-to="1">0</span></div></div>
+    <div class="stat"><div class="l">DMs drafted</div><div class="n"><span class="count" data-to="10">0</span></div></div>
+  </div>
+
+  <div class="sec">The prospects</div>
+
+  <!-- PROSPECT 1 -->
+  <div class="pcard">
+    <div class="ph">
+      <div class="ph-info">
+        <div class="nm">Laurence Paquette</div>
+        <div class="rl">Founder, PAQ Anyway · Former VP Marketing, Vestas · Copenhagen</div>
+      </div>
+      <span class="tagi t-grn">hot</span>
+    </div>
+    <div class="brief-chips">
+      <span class="bchip fit">Fit: 9/10</span>
+      <span class="bchip hot">HOT</span>
+      <span class="bchip">Expressive</span>
+      <span class="bchip">Peer Opener</span>
+    </div>
+    <div class="signal">Signal: Left Vestas in May 2026 after 15 years as VP Marketing. Launched PAQ Anyway as an independent consulting, coaching, and speaking practice. Actively building TikTok, YouTube, and podcast presence from scratch. Perfect pivot timing.</div>
+    <div class="hook">"You left Vestas in May after 15 years. Every video you post now is chapter one of something new."</div>
+
+    <div class="seq-label">Message 1 · Connection request (150 chars)</div>
+    <div class="msg-block m1">
+      <div class="msg-num">Opener strategy: Peer opener. She is a senior professional who has earned respect. Acknowledge the work, not the title.</div>
+      <div class="msg-text">Laurence, I noticed your content since you launched PAQ Anyway in May. The work you are doing on video is clear and direct. Would love to connect.</div>
+    </div>
+
+    <div class="seq-label">Full sequence</div>
+    <div class="msg-block">
+      <div class="msg-num">Message 2 · Icebreaker · send on connection accept · human hook embedded</div>
+      <div class="msg-text">Laurence, you left Vestas in May after 15 years. Every video you post now is chapter one of something new.
+
+Running EUR 10M campaigns is one kind of pressure. Producing solo content for your own practice is a different one.
+
+What does your editing process look like at this stage?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 3 · Value-add · send 2 to 3 days if no reply</div>
+      <div class="msg-text">One thing I notice with consultants who have just gone independent — the ideas are strong, but the first 5 seconds of a TikTok or YouTube video carries everything.
+
+Frankly speaking, most editors will not understand your reference point from running global campaigns at scale.
+
+Which platform are you focusing on first?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 4 · The Pivot · send 3 to 4 days if no reply</div>
+      <div class="msg-text">Different angle. You have built campaigns that landed in TIME and at COP27. That is a specific standard for storytelling.
+
+I would say most video editors at this price point have not worked with that level of brief before.
+
+Is there a video project coming up in the next few weeks I could take a look at?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 5 · Clean Exit · send 5 to 7 days if no reply</div>
+      <div class="msg-text">I will leave the door open on this one. When your content schedule builds up and you want a production-side perspective on the editing, I am here.
+
+My background is full-cycle production, not just assembling clips. You will know when the timing is right.</div>
+    </div>
+  </div>
+
+  <!-- PROSPECT 2 -->
+  <div class="pcard">
+    <div class="ph">
+      <div class="ph-info">
+        <div class="nm">Portia Obeng</div>
+        <div class="rl">LinkedIn Trainer and Strategist · Washington DC</div>
+      </div>
+      <span class="tagi t-amb">warm</span>
+    </div>
+    <div class="brief-chips">
+      <span class="bchip fit">Fit: 7/10</span>
+      <span class="bchip warm">WARM</span>
+      <span class="bchip">Expressive</span>
+      <span class="bchip">Pattern Interrupt</span>
+    </div>
+    <div class="signal">Signal: Trained 4,000+ professionals. Solo practice creating content across LinkedIn, Instagram, TikTok, and Facebook. Clients include Walmart, Smithsonian, Snapchat. 13 years in digital.</div>
+    <div class="hook">"You train 4,000 professionals to show up on LinkedIn. What does your own video content look like behind the scenes?"</div>
+
+    <div class="seq-label">Message 1 · Connection request (130 chars)</div>
+    <div class="msg-block m1">
+      <div class="msg-num">Opener strategy: Pattern interrupt. A LinkedIn trainer getting a sharp observation about their own content production is unexpected.</div>
+      <div class="msg-text">Portia, 13 years building in digital spaces before most people knew what that meant. Respect the foundation. Would love to connect.</div>
+    </div>
+
+    <div class="seq-label">Full sequence</div>
+    <div class="msg-block">
+      <div class="msg-num">Message 2 · Icebreaker · send on connection accept · human hook embedded</div>
+      <div class="msg-text">Portia, you train 4,000 professionals to show up on LinkedIn. What does your own video content look like behind the scenes?
+
+I ask because the people who teach LinkedIn presence usually have the most interesting answer to that question.</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 3 · Value-add · send 2 to 3 days if no reply</div>
+      <div class="msg-text">One thing that stands out from your work — you move across LinkedIn, Instagram, TikTok, and Facebook. Each platform cuts differently.
+
+A TikTok edit and a LinkedIn native video are not the same process, even if the raw footage is identical.
+
+Which platform brings in the most new clients for you right now?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 4 · The Pivot · send 3 to 4 days if no reply</div>
+      <div class="msg-text">Completely different angle.
+
+Your clients include Walmart and the Smithsonian. I would say your own content needs to carry the same weight as the training you deliver.
+
+Do you handle your own editing, or does that sit with someone else?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 5 · Clean Exit · send 5 to 7 days if no reply</div>
+      <div class="msg-text">Leaving this here in case the timing is ever right. I do story-first video editing for solopreneurs and content creators — production-side thinking, not just cuts.
+
+When your content load increases, reach out. No pressure on this end.</div>
+    </div>
+  </div>
+
+  <!-- PROSPECT 3 -->
+  <div class="pcard">
+    <div class="ph">
+      <div class="ph-info">
+        <div class="nm">Priyanka Rakshit</div>
+        <div class="rl">Founder, Platform 10x · Bengaluru, India</div>
+      </div>
+      <span class="tagi t-amb">warm</span>
+    </div>
+    <div class="brief-chips">
+      <span class="bchip fit">Fit: 7/10</span>
+      <span class="bchip warm">WARM</span>
+      <span class="bchip">Expressive</span>
+      <span class="bchip">Directness Play</span>
+    </div>
+    <div class="signal">Signal: YouTube content creator herself while running a personal branding agency for 15+ clients. Agency started January 2024. Helps coaches build presence on Instagram, LinkedIn, X, and YouTube.</div>
+    <div class="hook">"You help 15 coaches build their YouTube presence. Who edits yours?"</div>
+
+    <div class="seq-label">Message 1 · Connection request (155 chars)</div>
+    <div class="msg-block m1">
+      <div class="msg-num">Opener strategy: Directness play. She is practical and straightforward. A direct, specific observation lands best.</div>
+      <div class="msg-text">Priyanka, started a personal branding agency in January 2024 and already working with 15 clients. That is a solid first two years. Would love to connect.</div>
+    </div>
+
+    <div class="seq-label">Full sequence</div>
+    <div class="msg-block">
+      <div class="msg-num">Message 2 · Icebreaker · send on connection accept · human hook embedded</div>
+      <div class="msg-text">Priyanka, you help 15 coaches build their YouTube presence. Who edits yours?
+
+I am not being cheeky — I genuinely find that question interesting with agency founders who are also content creators themselves.</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 3 · Value-add · send 2 to 3 days if no reply</div>
+      <div class="msg-text">Something I have noticed with solopreneurs who run content agencies — you know exactly what your clients need, but your own video often gets the leftover time.
+
+The footage sits in the folder. The edit waits.
+
+Is that something that comes up in your own production process?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 4 · The Pivot · send 3 to 4 days if no reply</div>
+      <div class="msg-text">Fresh thought.
+
+You describe Platform 10x as helping coaches get a 10x increase in 90 days. I would say the video component of that is often the hardest part to deliver at quality.
+
+What does the editing side of your own channel currently look like?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 5 · Clean Exit · send 5 to 7 days if no reply</div>
+      <div class="msg-text">I will close the loop here. If you ever need a reliable editor for your own YouTube channel, someone who brings production-side thinking to the cut rather than just assembly, I am available.
+
+Reach out when the timing works.</div>
+    </div>
+  </div>
+
+  <!-- PROSPECT 4 -->
+  <div class="pcard">
+    <div class="ph">
+      <div class="ph-info">
+        <div class="nm">Dr Bart Jaworski</div>
+        <div class="rl">Product Management Expert and Instructor · Gdynia, Poland</div>
+      </div>
+      <span class="tagi t-amb">warm</span>
+    </div>
+    <div class="brief-chips">
+      <span class="bchip fit">Fit: 7/10</span>
+      <span class="bchip warm">WARM</span>
+      <span class="bchip">Analytical</span>
+      <span class="bchip">Peer Opener</span>
+    </div>
+    <div class="signal">Signal: 20,000+ online course attendees. Live cohort running with Aakash Gupta. Newsletter. Growing as a speaker and in-house trainer. Significant video content volume across multiple formats.</div>
+    <div class="hook">"20,000 students. A live cohort. A newsletter. Somewhere in there, someone is editing your course videos."</div>
+
+    <div class="seq-label">Message 1 · Connection request (151 chars)</div>
+    <div class="msg-block m1">
+      <div class="msg-num">Opener strategy: Peer opener. He leads with credentials and results. Acknowledge the scale before anything else.</div>
+      <div class="msg-text">Bart, 20,000 course attendees and a co-authored bestseller is not a small operation for a solo practitioner. Respect the build. Would love to connect.</div>
+    </div>
+
+    <div class="seq-label">Full sequence</div>
+    <div class="msg-block">
+      <div class="msg-num">Message 2 · Icebreaker · send on connection accept · human hook embedded</div>
+      <div class="msg-text">Bart, 20,000 students, a live cohort with Aakash Gupta, and a newsletter. Somewhere in there, someone is cutting your course videos.
+
+Or maybe you are doing it yourself. Either way, I am curious — how are you handling the video production side of everything you have built?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 3 · Value-add · send 2 to 3 days if no reply</div>
+      <div class="msg-text">One thing that comes up with instructors at your scale — the content volume grows faster than the editing process can keep up.
+
+A live cohort session is different from a pre-recorded module, and both are different from a short LinkedIn clip.
+
+Which content format is pulling the most new students right now?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 4 · The Pivot · send 3 to 4 days if no reply</div>
+      <div class="msg-text">Different angle.
+
+You built a 20,000-student audience by being specific and practical. I would say that same specificity applies to editing. The pacing, what stays in, what gets removed.
+
+Is editing a bottleneck for you at the moment?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 5 · Clean Exit · send 5 to 7 days if no reply</div>
+      <div class="msg-text">No reply needed on this. When the production side starts slowing things down, I do full post-production for course creators and instructors — platform-ready output, clear turnaround, no disappearing mid-project.
+
+You will know when the moment is right.</div>
+    </div>
+  </div>
+
+  <!-- PROSPECT 5 -->
+  <div class="pcard">
+    <div class="ph">
+      <div class="ph-info">
+        <div class="nm">James "JON" Keel</div>
+        <div class="rl">LinkedIn Coach · Columbus, Ohio</div>
+      </div>
+      <span class="tagi t-amb">warm</span>
+    </div>
+    <div class="brief-chips">
+      <span class="bchip fit">Fit: 7/10</span>
+      <span class="bchip warm">WARM</span>
+      <span class="bchip">Amiable</span>
+      <span class="bchip">Peer Opener</span>
+    </div>
+    <div class="signal">Signal: Helped 8,500+ professionals get LinkedIn results since August 2020. Coaches coaches, consultants, solopreneurs. Personal story-driven approach. Building Networking Mastery LIVE community.</div>
+    <div class="hook">"You went from invisible on LinkedIn to helping 8,500 professionals get visible. That story sells better on video than text."</div>
+
+    <div class="seq-label">Message 1 · Connection request (143 chars)</div>
+    <div class="msg-block m1">
+      <div class="msg-num">Opener strategy: Peer opener. He is story-driven and values authenticity. Reference the consistent track record before anything else.</div>
+      <div class="msg-text">Jon, helping 8,500 professionals get results on LinkedIn since August 2020 — that is consistent work over a long period. Would love to connect.</div>
+    </div>
+
+    <div class="seq-label">Full sequence</div>
+    <div class="msg-block">
+      <div class="msg-num">Message 2 · Icebreaker · send on connection accept · human hook embedded</div>
+      <div class="msg-text">Jon, you went from 9,000 connections and invisible to 8,500 people knowing your name. That story sells better on video than text.
+
+Frankly speaking, most LinkedIn coaches write about visibility but do not show it. Are you producing video content to go alongside what you teach?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 3 · Value-add · send 2 to 3 days if no reply</div>
+      <div class="msg-text">Something I notice with coaches in your space — the advice is solid, but the video that shows the process is often missing.
+
+Your personal story of rebuilding your family and your business is the kind of thing that holds a viewer for three minutes. That is rare.
+
+Is video a format you are currently using?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 4 · The Pivot · send 3 to 4 days if no reply</div>
+      <div class="msg-text">Different approach.
+
+You mention that 98% of LinkedIn users get it wrong. I would say most of them are missing the video component entirely.
+
+Would it help to have someone handle the editing so you can focus on the coaching side?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 5 · Clean Exit · send 5 to 7 days if no reply</div>
+      <div class="msg-text">Leaving this here. When video becomes a bigger part of your content mix, I do story-first editing for coaches and consultants — production-side thinking, clear timelines, no ghosts.
+
+Take care, and good luck with the Networking Mastery build.</div>
+    </div>
+  </div>
+
+  <!-- PROSPECT 6 -->
+  <div class="pcard">
+    <div class="ph">
+      <div class="ph-info">
+        <div class="nm">Radhika Sharma</div>
+        <div class="rl">Solopreneur, Career Coach at Ettude · New Delhi, India</div>
+      </div>
+      <span class="tagi t-amb">warm</span>
+    </div>
+    <div class="brief-chips">
+      <span class="bchip fit">Fit: 6/10</span>
+      <span class="bchip warm">WARM</span>
+      <span class="bchip">Expressive</span>
+      <span class="bchip">Directness Play</span>
+    </div>
+    <div class="signal">Signal: 35,000+ clients globally from a solo practice. Personal branding expert. Active LinkedIn content creator. Building her own visibility as a solopreneur.</div>
+    <div class="hook">"35,000 clients globally from a solo practice. That story deserves a video, not just a profile."</div>
+
+    <div class="seq-label">Message 1 · Connection request (117 chars)</div>
+    <div class="msg-block m1">
+      <div class="msg-num">Opener strategy: Directness play. Reference the scale of what she has built. It is specific and impossible to ignore.</div>
+      <div class="msg-text">Radhika, 35,000 clients from a solo practice is the kind of number most agencies cannot match. Would love to connect.</div>
+    </div>
+
+    <div class="seq-label">Full sequence</div>
+    <div class="msg-block">
+      <div class="msg-num">Message 2 · Icebreaker · send on connection accept · human hook embedded</div>
+      <div class="msg-text">Radhika, 35,000 clients globally from a solo practice. That story deserves a video, not just a profile.
+
+I am curious — are you producing video content to match the scale of what you have built?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 3 · Value-add · send 2 to 3 days if no reply</div>
+      <div class="msg-text">Something worth considering at your level — text-based LinkedIn content builds reach, but video builds trust faster.
+
+A 60-second video showing your process or your results lands differently than a written post.
+
+Is video content something you are planning to add?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 4 · The Pivot · send 3 to 4 days if no reply</div>
+      <div class="msg-text">Fresh angle.
+
+You specialize in helping professionals stand out. I would say a solo founder with 35,000 clients and no video presence is leaving real credibility on the table.
+
+Would a conversation about what that could look like be useful?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 5 · Clean Exit · send 5 to 7 days if no reply</div>
+      <div class="msg-text">Closing the loop here. If video ever becomes part of your content plan, I do story-first editing for coaches and solopreneurs — clean output, clear process, no surprises.
+
+Wishing you well with Ettude.</div>
+    </div>
+  </div>
+
+  <!-- PROSPECT 7 -->
+  <div class="pcard">
+    <div class="ph">
+      <div class="ph-info">
+        <div class="nm">Jade A.</div>
+        <div class="rl">Language and Mindset Coach · Murfreesboro, Tennessee</div>
+      </div>
+      <span class="tagi t-amb">warm</span>
+    </div>
+    <div class="brief-chips">
+      <span class="bchip fit">Fit: 6/10</span>
+      <span class="bchip warm">WARM</span>
+      <span class="bchip">Expressive</span>
+      <span class="bchip">Pattern Interrupt</span>
+    </div>
+    <div class="signal">Signal: Creates video-based learning experiences using gaming mechanics for job seekers. Sells survival kits with video content on Sellfy. Solo practitioner building her coaching brand with a very specific niche.</div>
+    <div class="hook">"You teach job seekers through gaming mechanics and video. That is a very specific kind of storytelling."</div>
+
+    <div class="seq-label">Message 1 · Connection request (145 chars)</div>
+    <div class="msg-block m1">
+      <div class="msg-num">Opener strategy: Pattern interrupt. Her niche is specific enough that referencing it precisely makes her feel genuinely seen.</div>
+      <div class="msg-text">Jade, teaching job seekers through gaming metaphors is not something most coaches attempt. The specificity is interesting. Would love to connect.</div>
+    </div>
+
+    <div class="seq-label">Full sequence</div>
+    <div class="msg-block">
+      <div class="msg-num">Message 2 · Icebreaker · send on connection accept · human hook embedded</div>
+      <div class="msg-text">Jade, you teach job seekers through gaming mechanics and video. That is a very specific kind of storytelling.
+
+The Interview Assassin, the Time Trolls — those concepts need a visual format to land properly. Are you producing video content for those frameworks right now?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 3 · Value-add · send 2 to 3 days if no reply</div>
+      <div class="msg-text">One thing that stands out about your approach — the gaming-inspired framing is strong enough to build a video series around.
+
+A short-form video explaining the Interview Assassin concept could work across TikTok and YouTube without changing the content, just the edit.
+
+Is that a format you are exploring?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 4 · The Pivot · send 3 to 4 days if no reply</div>
+      <div class="msg-text">Different angle.
+
+Your survival kits on Sellfy include video content. I would say the production quality of that content directly affects how people perceive the value of what they are buying.
+
+Is the video editing something you handle yourself?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 5 · Clean Exit · send 5 to 7 days if no reply</div>
+      <div class="msg-text">Closing this off. When your video content needs grow — whether for your kits, your coaching, or your LinkedIn presence — I do story-first editing for solo creators.
+
+Good luck with the Job Search Quest programme.</div>
+    </div>
+  </div>
+
+  <!-- PROSPECT 8 -->
+  <div class="pcard">
+    <div class="ph">
+      <div class="ph-info">
+        <div class="nm">Jack Rand</div>
+        <div class="rl">Sales Trainer and Business Coach · Tucson, Arizona</div>
+      </div>
+      <span class="tagi t-amb">warm</span>
+    </div>
+    <div class="brief-chips">
+      <span class="bchip fit">Fit: 6/10</span>
+      <span class="bchip warm">WARM</span>
+      <span class="bchip">Driver</span>
+      <span class="bchip">Peer Opener</span>
+    </div>
+    <div class="signal">Signal: Building Networking Mastery LIVE community for fractional executives and consultants. 30+ years across 30+ industries. Online programs with video content components. Personal origin story is strong material.</div>
+    <div class="hook">"You started selling at nine on a newspaper route. That story needs video, not bullet points."</div>
+
+    <div class="seq-label">Message 1 · Connection request (131 chars)</div>
+    <div class="msg-block m1">
+      <div class="msg-num">Opener strategy: Peer opener. He respects directness and long track records. Reference the depth before the offer.</div>
+      <div class="msg-text">Jack, 30 years across 30 industries, millions in new revenue. A track record that takes real effort to build. Would love to connect.</div>
+    </div>
+
+    <div class="seq-label">Full sequence</div>
+    <div class="msg-block">
+      <div class="msg-num">Message 2 · Icebreaker · send on connection accept · human hook embedded</div>
+      <div class="msg-text">Jack, you started selling Christmas cards at nine from a newspaper route. That story needs video, not bullet points.
+
+The texture of how you built your sales system over 30 years is the kind of thing that holds attention. Are you producing video content for Networking Mastery LIVE?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 3 · Value-add · send 2 to 3 days if no reply</div>
+      <div class="msg-text">Something I notice with coaches who run live programs — the video recap or promo content often gets neglected because the live session itself takes all the energy.
+
+Networking Mastery LIVE is the kind of program that benefits from short-form video clips to drive new members.
+
+Is that something you are currently working on?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 4 · The Pivot · send 3 to 4 days if no reply</div>
+      <div class="msg-text">Different approach.
+
+You describe your programs as interactive and hands-on. I would say that energy is hard to communicate in text alone.
+
+Would a short sample edit from one of your session recordings be useful to see what that could look like?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 5 · Clean Exit · send 5 to 7 days if no reply</div>
+      <div class="msg-text">Leaving this here. When the video side of Networking Mastery needs attention, I do story-first editing for program creators — production-side thinking, platform-ready output.
+
+Good luck with the build, Jack.</div>
+    </div>
+  </div>
+
+  <!-- PROSPECT 9 -->
+  <div class="pcard">
+    <div class="ph">
+      <div class="ph-info">
+        <div class="nm">Tanya Mazhutis</div>
+        <div class="rl">Career and Business Coach · Portugal</div>
+      </div>
+      <span class="tagi t-amb">warm</span>
+    </div>
+    <div class="brief-chips">
+      <span class="bchip fit">Fit: 6/10</span>
+      <span class="bchip warm">WARM</span>
+      <span class="bchip">Amiable</span>
+      <span class="bchip">Pattern Interrupt</span>
+    </div>
+    <div class="signal">Signal: Co-created LinkedInBesties program. Coaches 100+ clients on LinkedIn presence, portfolio careers, and personal branding. Building her own visibility as a solo coach in Portugal.</div>
+    <div class="hook">"You co-created LinkedInBesties to help others show up on LinkedIn. Your own video presence must be part of that."</div>
+
+    <div class="seq-label">Message 1 · Connection request (143 chars)</div>
+    <div class="msg-block m1">
+      <div class="msg-num">Opener strategy: Pattern interrupt. A LinkedIn presence coach being asked about their own video presence is an unexpected, specific angle.</div>
+      <div class="msg-text">Tanya, co-creating a LinkedIn community program while running your coaching practice in Portugal is doing a lot at once. Would love to connect.</div>
+    </div>
+
+    <div class="seq-label">Full sequence</div>
+    <div class="msg-block">
+      <div class="msg-num">Message 2 · Icebreaker · send on connection accept · human hook embedded</div>
+      <div class="msg-text">Tanya, you co-created LinkedInBesties to help others show up on LinkedIn. Your own video presence must be part of how you demonstrate that.
+
+Are you producing video content alongside the written posts?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 3 · Value-add · send 2 to 3 days if no reply</div>
+      <div class="msg-text">One thing that comes up with career coaches who build LinkedIn communities — the written content travels well, but video builds trust faster with people who have not met you yet.
+
+For a practice focused on portfolio careers and personal brand, a short video explaining your own career path is often the strongest opener.
+
+Is that something you have tested?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 4 · The Pivot · send 3 to 4 days if no reply</div>
+      <div class="msg-text">Different angle.
+
+You describe your coaching as helping people build careers aligned with who they really are. I would say that kind of message lands differently in video than in text.
+
+Would it help to have someone handle the editing so you can focus on the coaching?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 5 · Clean Exit · send 5 to 7 days if no reply</div>
+      <div class="msg-text">Leaving this here. When video becomes part of how you show up for the LinkedInBesties community or your coaching practice, I do story-first editing for solo coaches.
+
+Take care, and good luck with the program build.</div>
+    </div>
+  </div>
+
+  <!-- PROSPECT 10 -->
+  <div class="pcard">
+    <div class="ph">
+      <div class="ph-info">
+        <div class="nm">Florence Grégeois</div>
+        <div class="rl">Authority Marketing Consultant · Paris, France</div>
+      </div>
+      <span class="tagi t-amb">warm</span>
+    </div>
+    <div class="brief-chips">
+      <span class="bchip fit">Fit: 6/10</span>
+      <span class="bchip warm">WARM</span>
+      <span class="bchip">Driver</span>
+      <span class="bchip">Authority Flip</span>
+    </div>
+    <div class="signal">Signal: Pioneer of authority marketing in France. Helped 500+ executives build leadership presence over 20 years at Omnicom and WPP. Now independent. Runs LinkedIn authority conferences and training.</div>
+    <div class="hook">"You have helped 500 executives build their authority presence for 20 years. What does your own video content look like?"</div>
+
+    <div class="seq-label">Message 1 · Connection request (126 chars)</div>
+    <div class="msg-block m1">
+      <div class="msg-num">Opener strategy: Authority flip. She is the authority expert. Flipping the question back to her own content is unexpected and specific.</div>
+      <div class="msg-text">Florence, 20 years building authority for executives across Omnicom and WPP. Now doing it independently. Would love to connect.</div>
+    </div>
+
+    <div class="seq-label">Full sequence</div>
+    <div class="msg-block">
+      <div class="msg-num">Message 2 · Icebreaker · send on connection accept · human hook embedded</div>
+      <div class="msg-text">Florence, you have helped 500 executives build their authority presence over 20 years. What does your own video content look like?
+
+I ask because most authority marketing consultants lead with text. Video is where the credibility gap tends to show.</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 3 · Value-add · send 2 to 3 days if no reply</div>
+      <div class="msg-text">One thing that comes up with authority marketing consultants — the advice you give your clients about personal brand visibility applies to your own practice too.
+
+LinkedIn video content for a consultant of your background lands differently than a written post.
+
+Is video a format you are currently using?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 4 · The Pivot · send 3 to 4 days if no reply</div>
+      <div class="msg-text">Different angle.
+
+You describe authority as the most powerful asset for growth. I would say video is where most of that authority either shows clearly or disappears in 30 seconds.
+
+Would a conversation about what your production process could look like be useful?</div>
+    </div>
+    <div class="msg-block">
+      <div class="msg-num">Message 5 · Clean Exit · send 5 to 7 days if no reply</div>
+      <div class="msg-text">Closing this here. When video becomes part of your authority content plan, I do story-first editing for consultants and coaches — production-side thinking, platform-ready output.
+
+Bonne continuation with the practice, Florence.</div>
+    </div>
+  </div>
+
+  <div class="note">Open your highest-signal prospect first: <b>Laurence Paquette.</b> She left Vestas in May 2026 after 15 years as VP Marketing and is building her full video presence from scratch on TikTok, YouTube, and podcast. The timing is exact. Every DM in this pack is a draft for your approval. You read, you decide, you send.</div>
+
+  <footer>The brain thinks. The team works. You approve. · <b>Built by Daniel Paul · Purely Personal</b></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  window.addEventListener('load',function(){
+    if(!window.gsap)return;
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.ohead',{y:26,opacity:0,scale:.98,duration:.7,ease:'power3.out'});
+    gsap.from('.ohead h1',{y:14,opacity:0,duration:.7,delay:.12,ease:'power3.out'});
+    gsap.from('.stat,.pcard,.note',{y:20,opacity:0,duration:.55,stagger:.07,ease:'power2.out',scrollTrigger:{trigger:'.doc',start:'top 85%'}});
+    gsap.utils.toArray('.count').forEach(function(el){
+      var to=+el.dataset.to,o={v:0};
+      gsap.to(o,{v:to,duration:1.4,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 92%'},onUpdate:function(){el.textContent=Math.round(o.v).toLocaleString();}});
+    });
+  });
+</script>
+</body>
+</html>

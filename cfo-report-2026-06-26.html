@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CFO Weekly Revenue · Purely Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --black:#0A0A0A; --ink:#15151A; --white:#FFFFFF; --off-white:#F8F7F5;
+    --gray:#E4E3E0; --gray-text:#5b5b62; --gray-light:#F2F1EE;
+    --good:#16A34A; --warn:#D97706; --bad:#DC2626;
+    --r-md:14px; --r-lg:22px; --pill:9999px;
+    --sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Rethink Sans',sans-serif;background:radial-gradient(80% 60% at 96% -12%, color-mix(in srgb,var(--primary) 14%, transparent), transparent 60%), radial-gradient(60% 50% at 0% 6%, color-mix(in srgb,var(--primary-light) 10%, transparent), transparent 55%), var(--off-white);background-attachment:fixed;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px color-mix(in srgb,var(--primary) 30%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:600;}
+  .ohead h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-text);font-weight:700;margin:24px 0 12px;}
+  .card{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-text);margin-bottom:12px;}
+  .lead{font-size:16px;}
+  .row{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:15px;border-bottom:1px solid var(--gray-light);}
+  .row:last-child{border-bottom:none;}
+  .tagi{font-size:11px;font-weight:700;padding:2px 9px;border-radius:var(--pill);margin-left:auto;white-space:nowrap;}
+  .t-red{background:#fdecec;color:var(--bad);}
+  .t-amb{background:#fdf1de;color:var(--warn);}
+  .t-grey{background:var(--gray-light);color:var(--gray-text);}
+  .t-grn{background:#e7f6ee;color:var(--good);}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .stat{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--gray-text);}
+  .stat .n{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .n.zero{color:var(--bad);background:none;-webkit-background-clip:unset;background-clip:unset;}
+  .stat .delta{font-size:13px;font-weight:700;margin-top:2px;}
+  .delta.down{color:var(--bad);}
+  .delta.watch{color:var(--warn);}
+  .bar{height:14px;border-radius:var(--pill);background:var(--gray-light);overflow:hidden;margin-top:10px;}
+  .bar i{display:block;height:100%;width:0;border-radius:var(--pill);background:linear-gradient(90deg,var(--primary),var(--primary-light));}
+  .note{background:linear-gradient(135deg, var(--ink) 0%, color-mix(in srgb,var(--primary) 26%, var(--ink)) 100%);color:#fff;border-radius:var(--r-md);padding:18px 22px;font-size:15px;margin-top:6px;box-shadow:0 14px 36px rgba(0,0,0,.16);}
+  .note b{color:var(--primary-light);}
+  .qbox{width:100%;border:1px dashed rgba(255,255,255,0.25);border-radius:10px;padding:12px;font-family:inherit;font-size:14px;color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.05);margin-top:8px;}
+  .alert-banner{background:#fdecec;border:1px solid #fca5a5;border-radius:var(--r-md);padding:14px 18px;margin-bottom:14px;font-size:14px;color:var(--bad);font-weight:600;}
+  .dm-draft{background:#f8f7f5;border:1px dashed var(--gray);border-radius:10px;padding:14px 16px;font-size:14px;color:var(--ink);line-height:1.7;margin-top:10px;}
+  .dm-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--warn);font-weight:700;margin-bottom:6px;}
+  footer{text-align:center;padding:30px 22px 10px;color:var(--gray-text);font-size:13px;}
+  footer b{color:var(--ink);}
+  @media(max-width:640px){.grid3{grid-template-columns:1fr;}}
+</style>
+</head>
+<body data-theme="standard">
+<div class="doc">
+
+  <div class="ohead">
+    <div class="k">CFO · Weekly Revenue</div>
+    <h1>This week: $0</h1>
+    <div class="d">Thursday, 26 June 2026 · Read only. I never move money.</div>
+  </div>
+
+  <div class="alert-banner">
+    No revenue confirmed this week. June is 86% complete with $0 collected against a $7,000 goal. This needs action today.
+  </div>
+
+  <div class="grid3">
+    <div class="stat">
+      <div class="l">This week</div>
+      <div class="n zero">$0</div>
+      <div class="delta down">No payments received</div>
+    </div>
+    <div class="stat">
+      <div class="l">This month (June)</div>
+      <div class="n zero">$0</div>
+      <div class="delta down">0% of goal</div>
+    </div>
+    <div class="stat">
+      <div class="l">Pipeline</div>
+      <div class="n" style="font-size:20px;padding-top:8px;color:var(--gray-text);background:none;-webkit-background-clip:unset;background-clip:unset;">No data</div>
+      <div class="delta watch">Connect your pipeline</div>
+    </div>
+  </div>
+
+  <div class="card" style="padding:18px 20px">
+    <div style="display:flex;justify-content:space-between;font-size:13px">
+      <span style="color:var(--gray-text)">Monthly goal · $7,000</span>
+      <span style="font-weight:700;color:var(--bad)">0%</span>
+    </div>
+    <div class="bar"><i data-pct="0%"></i></div>
+    <div style="font-size:12px;color:var(--bad);margin-top:8px;font-weight:600;">4 days left in June. $7,000 still needed.</div>
+  </div>
+
+  <div class="sec">Attention Flags</div>
+
+  <div class="card">
+    <h4>Flags · 3 need your attention</h4>
+    <div class="row">
+      No client paid this week
+      <span class="tagi t-red">act now</span>
+    </div>
+    <div class="row">
+      June run rate is 0% of the $7,000 target with 4 days left
+      <span class="tagi t-red">critical</span>
+    </div>
+    <div class="row">
+      No pipeline data. Hard to forecast without active deals on record.
+      <span class="tagi t-amb">add pipeline</span>
+    </div>
+  </div>
+
+  <div class="sec">The CFO's Take</div>
+
+  <div class="card">
+    <h4>Revenue vs Activity</h4>
+    <div class="lead" style="font-size:15px;line-height:1.7;color:var(--ink);">
+      Profit is an opinion. Cash is a fact. Right now, the cash fact is $0 for June. The question is not why the month went this way. The question is: who can pay you in the next 4 days, and what do you need to send them?
+    </div>
+    <div style="margin-top:12px;font-size:14px;color:var(--gray-text);line-height:1.7;">
+      Growing revenue is always the better move. The goal this week is not to cut costs. It is to get money in. That means one conversation, one invoice, one yes.
+    </div>
+  </div>
+
+  <div class="sec">Your Move This Week</div>
+
+  <div class="card">
+    <h4>One action. Today.</h4>
+    <div class="row">
+      <span style="font-weight:700;min-width:20px;color:var(--primary);">1</span>
+      List every person who could pay you this week. Past clients, warm leads, anyone who owes you scope.
+    </div>
+    <div class="row">
+      <span style="font-weight:700;min-width:20px;color:var(--primary);">2</span>
+      Pick the most likely. Send an invoice or a direct message today.
+    </div>
+    <div class="row">
+      <span style="font-weight:700;min-width:20px;color:var(--primary);">3</span>
+      Add your pipeline deals below so next week's report has real numbers to work with.
+    </div>
+  </div>
+
+  <div class="sec">Invoice Follow-Up Draft</div>
+
+  <div class="card">
+    <h4>If you have an outstanding invoice, send this</h4>
+    <div class="dm-label">Draft · copy and send, not sent automatically</div>
+    <div class="dm-draft">
+      Hi [Name],<br><br>
+      Just following up on the invoice I sent over. Wanted to make sure it landed okay and check if there are any questions before you process it.<br><br>
+      Happy to resend or adjust anything if needed. Let me know.<br><br>
+      Thanks,<br>
+      John
+    </div>
+  </div>
+
+  <div class="note">
+    One revenue action with the biggest impact this week: <b>send one invoice or reopen one conversation today.</b> Four days is enough time to close something if you move now. The draft above is ready to copy.
+    <textarea class="qbox" rows="2" placeholder="Who are you sending it to? Type it here, just for you..."></textarea>
+  </div>
+
+  <footer>The brain thinks. The team works. You approve. · <b>Built by Daniel Paul · Purely Personal</b></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  window.addEventListener('load', function(){
+    if(!window.gsap) return;
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.ohead', {y:26, opacity:0, scale:.98, duration:.7, ease:'power3.out'});
+    gsap.from('.ohead h1', {y:14, opacity:0, duration:.7, delay:.12, ease:'power3.out'});
+    gsap.from('.card,.stat,.note,.bar,.alert-banner', {y:20, opacity:0, duration:.55, stagger:.07, ease:'power2.out', scrollTrigger:{trigger:'.doc', start:'top 85%'}});
+    gsap.utils.toArray('.bar i').forEach(function(el){
+      gsap.to(el, {width: el.dataset.pct || '0%', duration:1.4, ease:'power2.out', scrollTrigger:{trigger:el, start:'top 94%'}});
+    });
+  });
+</script>
+</body>
+</html>

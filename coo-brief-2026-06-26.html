@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO 早报 · 2026年6月26日星期五 · Purely Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --black:#0A0A0A; --ink:#15151A; --white:#FFFFFF; --off-white:#F8F7F5;
+    --gray:#E4E3E0; --gray-text:#5b5b62; --gray-light:#F2F1EE;
+    --good:#16A34A; --warn:#D97706; --bad:#DC2626;
+    --r-md:14px; --r-lg:22px; --pill:9999px;
+    --sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Rethink Sans',sans-serif;background:radial-gradient(80% 60% at 96% -12%, color-mix(in srgb,var(--primary) 14%, transparent), transparent 60%), radial-gradient(60% 50% at 0% 6%, color-mix(in srgb,var(--primary-light) 10%, transparent), transparent 55%), var(--off-white);background-attachment:fixed;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px color-mix(in srgb,var(--primary) 30%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:600;}
+  .ohead h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+
+  .sec{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-text);font-weight:700;margin:24px 0 12px;}
+  .card{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-text);margin-bottom:12px;}
+  .lead{font-size:16px;line-height:1.7;}
+  .row{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:15px;border-bottom:1px solid var(--gray-light);}
+  .row:last-child{border-bottom:none;}
+  .row .when{color:var(--gray-text);font-size:13px;width:74px;flex-shrink:0;}
+  .tagi{font-size:11px;font-weight:700;padding:2px 9px;border-radius:var(--pill);margin-left:auto;white-space:nowrap;flex-shrink:0;}
+  .t-red{background:#fdecec;color:var(--bad);}
+  .t-amb{background:#fdf1de;color:var(--warn);}
+  .t-grey{background:var(--gray-light);color:var(--gray-text);}
+  .t-grn{background:#e7f6ee;color:var(--good);}
+  .t-blue{background:#e6f0fc;color:#1E6FE0;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--gray-text);}
+  .stat .n{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .delta{font-size:13px;font-weight:600;margin-top:2px;color:var(--gray-text);}
+  .empty-state{font-size:14px;color:var(--gray-text);padding:6px 0;font-style:italic;}
+  .note{background:linear-gradient(135deg, var(--ink) 0%, color-mix(in srgb,var(--primary) 26%, var(--ink)) 100%);color:#fff;border-radius:var(--r-md);padding:18px 22px;font-size:15px;line-height:1.7;margin-top:6px;box-shadow:0 14px 36px rgba(0,0,0,.16);}
+  .note b{color:var(--primary-light);}
+
+  footer{text-align:center;padding:30px 22px 10px;color:var(--gray-text);font-size:13px;}
+  footer b{color:var(--ink);}
+
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="ohead">
+    <div class="k">COO · 早报</div>
+    <h1>早安，John</h1>
+    <div class="d">2026年6月26日，星期五 · 趁你休息时整理好了</div>
+  </div>
+
+  <div class="card">
+    <h4>今天一句话总结</h4>
+    <div class="lead">今天只有一件大事：下午4点的 AI Employee Bootcamp 最终课。Claude Project 要提前开好，准备展示你建好的系统。</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>今日日程</h4>
+      <div class="row">
+        <span class="when">下午 4:00</span>
+        10x with AI SG · Bootcamp 最终课
+        <span class="tagi t-blue">Zoom</span>
+      </div>
+      <div class="row">
+        <span class="empty-state">其余时间无会议。连接 Google Calendar 可看完整日程。</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>收件箱 · 2 封需要处理</h4>
+      <div class="row">Wispr AI · 需采取行动以保持团队活跃<span class="tagi t-amb">决定</span></div>
+      <div class="row">Artlist · Seedance 2.0 Mini 和 4K 正式上线<span class="tagi t-grey">查看</span></div>
+      <div class="row">Canva · "帮我们找到这位设计师"<span class="tagi t-grey">归档</span></div>
+      <div class="row">Akido Tools · AI Lab 课程提醒（已过期）<span class="tagi t-grey">归档</span></div>
+      <div class="row">Daniel Paul · Bootcamp 倒计时邮件 x4<span class="tagi t-grey">参考</span></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>今日任务</h4>
+      <div class="row">下午4点前打开 Claude Project，做好准备<span class="tagi t-red">必做</span></div>
+      <div class="row">处理 Wispr AI 试用状态，决定是否继续<span class="tagi t-amb">今天</span></div>
+      <div class="row">连接 Notion 以后可自动同步任务清单<span class="tagi t-grey">设置</span></div>
+    </div>
+
+    <div class="stat">
+      <div class="l">关键指标</div>
+      <div class="n" style="font-size:18px;margin-top:10px;">未设置</div>
+      <div class="delta" style="margin-top:8px;line-height:1.5;">选一个每周追踪的数字，询盘数、发布帖子数或开单金额。一个就够了。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>内容日历</h4>
+    <div class="row">
+      <span class="empty-state">未连接内容日历。连接 Notion 后可自动显示今日待发帖子。</span>
+    </div>
+  </div>
+
+  <div class="note">今天最值得做的一件事：<b>带着完整的 AI 员工系统走进下午4点的课。</b> 这是最后一堂课。你今天完成的，就是你带走的。</div>
+
+  <footer>大脑来思考，团队来执行，你来拍板。· <b>Built by Daniel Paul · Purely Personal</b></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  window.addEventListener('load',function(){
+    if(!window.gsap)return; gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.ohead',{y:26,opacity:0,scale:.98,duration:.7,ease:'power3.out'});
+    gsap.from('.ohead h1',{y:14,opacity:0,duration:.7,delay:.12,ease:'power3.out'});
+    gsap.from('.card,.stat,.note',{y:20,opacity:0,duration:.55,stagger:.07,ease:'power2.out',scrollTrigger:{trigger:'.doc',start:'top 85%'}});
+  });
+</script>
+</body>
+</html>
